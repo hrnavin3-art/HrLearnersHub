@@ -54,6 +54,38 @@ const mentors = [
     image:
       "https://ik.imagekit.io/psltlu4ds/HR%20navin/shared%20image%20(3).png",
   },
+   {
+    name: "Arunmozhi  ",
+    role: "Strategic HR Analytics  ",
+    years: "7+ Years",
+     bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
+    image:
+      "https://ik.imagekit.io/j6jj6qqht/Hrnavin/Arunmozhi%20(1).png",
+  },
+   {
+    name: "Karthika",
+    role: "Experienced Professional Career Development ",
+    years: "6+ Years",
+     bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
+    image:
+      "https://ik.imagekit.io/j6jj6qqht/Hrnavin/Karthika%20(1).png",
+  },
+   {
+    name: "Gnanaprabha ",
+    role: " HR Generalist",
+    years: "7+ Years",
+     bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
+    image:
+      "https://ik.imagekit.io/j6jj6qqht/Hrnavin/Gnanaprabha%20(2)%20(1).png",
+  },
+   {
+    name: "Jenifer",
+    role: "Specialized Communication Training ",
+    years: "5+ Years",
+     bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
+    image:
+      "https://ik.imagekit.io/j6jj6qqht/Hrnavin/Jennifer%20(1).png",
+  },
 ];
 
 // Shared spring config — snappy, no bounce

@@ -494,6 +494,7 @@ const ReviewCard = ({ name, text, accentHex }) => (
 
                   <motion.div
                     variants={fadeUp}
+                    
                     className="relative z-20 
                     border-4 lg:border-none
                     lg:bg-none bg-[radial-gradient(circle_at_center,#282FE0_0%,#020C32_100%)] 
@@ -556,6 +557,7 @@ const ReviewCard = ({ name, text, accentHex }) => (
                 initial={{ opacity: 0, x: 40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 1 }}
+                 viewport={{ once: true }}
                 className="
                   hidden lg:block
                   absolute right-4 xl:right-6
@@ -729,11 +731,12 @@ const ReviewCard = ({ name, text, accentHex }) => (
         md:text-[40px]
         px-4 md:px-5
         py-2
+        mt-2
         rounded-lg
         shadow-[0_0_35px_rgba(42,116,219,0.7)]
       "
                   >
-                    60 Days
+                    60 - 90 Days
                   </motion.span>
 
                 </span>

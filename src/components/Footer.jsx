@@ -251,7 +251,7 @@ export default function CTASection() {
                     rounded-xl
                   "
                 >
-                  60
+                  60 - 90
                 </motion.span>
 
                 <span className="absolute inset-0 blur-xl bg-lime-400/60 rounded-xl -z-10"></span>

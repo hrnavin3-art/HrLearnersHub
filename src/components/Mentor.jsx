@@ -116,15 +116,31 @@ export default function CoverflowCarousel() {
     offset: ["start start", "end end"],
   });
 
+  // Scroll timeline for the pinned stack:
+  //   0.00 – 0.35  → card 2 slides up over card 1
+  //   0.40 – 0.70  → card 3 slides up over card 2
+  //   0.70 – 1.00  → HOLD: all 3 stay stacked exactly in place
   const secondCardY = useTransform(
     scrollYProgress,
-    [0, 0.5],
-    [120, 0]
+    [0, 0.35],
+    ["100vh", "0vh"]
   );
 
   const secondCardScale = useTransform(
     scrollYProgress,
-    [0, 0.5],
+    [0, 0.35],
+    [0.95, 1]
+  );
+
+  const thirdCardY = useTransform(
+    scrollYProgress,
+    [0.4, 0.7],
+    ["100vh", "0vh"]
+  );
+
+  const thirdCardScale = useTransform(
+    scrollYProgress,
+    [0.4, 0.7],
     [0.95, 1]
   );
 
@@ -271,195 +287,21 @@ export default function CoverflowCarousel() {
   return (
     <>
 
-      {/* ================= MENTOR SECTION ================= */}
-
-      {/* <motion.section
-        initial="hidden"
-        whileInView="visible"
-        viewport={{
-          once: true,
-          amount: 0.15,
-        }}
-        variants={fadeUp}
-        className="py-12 container mx-auto max-w-7xl px-4 relative"
-      >
-
-    
-        <motion.div
-          variants={stagger}
-          className="mb-12 z-40"
-        >
-
-          <motion.h2
-            variants={blurReveal}
-            className="text-3xl lg:text-5xl font-semibold"
-          >
-            Learn From Multiple Mentors
-          </motion.h2>
-
-          <motion.p
-            variants={fadeUp}
-            className="text-gray-400 mt-2 font-light"
-          >
-            Across 60 days, 7–8 working HR professionals guide you.
-          </motion.p>
-
-        </motion.div>
-
-        
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 70,
-          }}
-
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-
-          transition={{
-            duration: 1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-
-          viewport={{ once: true }}
-
-          className="relative overflow-hidden"
-        >
-
-        
-          <div className="absolute left-0 top-0 h-full w-12 lg:w-36 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-
-        
-          <div className="absolute right-0 top-0 h-full w-12 lg:w-36 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-
-          <div className="absolute w-full h-full -top-6 md:-top-24 lg:-top-32 xl:-top-40 z-10">
-            <img
-              src="https://ik.imagekit.io/psltlu4ds/HR%20navin/bottom%20curve.png"
-              alt=""
-            />
-          </div>
-
-         
-          <div className="absolute w-full h-full -bottom-80 z-10">
-            <img
-              src="https://ik.imagekit.io/psltlu4ds/HR%20navin/bottom%20curve.png"
-              alt=""
-            />
-          </div>
-
-         
-          <div className="marquee-track">
-
-            {doubled.map((m, i) => (
-
-              <motion.div
-                key={i}
-
-                initial={{
-                  opacity: 0,
-                  y: 50,
-                }}
-
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-
-                transition={{
-                  duration: 0.7,
-                  delay: i * 0.05,
-                }}
-
-                viewport={{ once: true }}
-              >
-
-                <div className="flex-shrink-0 w-[240px] rounded-lg bg-[#f0f0ec] pt-4 pb-0 shadow-sm">
-
-                  
-                  <div className="flex justify-between items-start px-4 mt-7 mb-3">
-
-                    <div>
-
-                      <h3 className="font-black text-xl">
-                        {m.name}
-                      </h3>
-
-                      <p className="text-xs text-gray-500 mt-1 mb-3 leading-snug h-9 max-w-[150px]">
-                        {m.role}
-                      </p>
-
-                    </div>
-
-                    <span className="text-[11px] bg-white px-3 py-1 rounded-full shadow text-gray-700 whitespace-nowrap">
-                      {m.years}
-                    </span>
-
-                  </div>
-
-                  
-                  <div
-                    className="rounded-t-2xl h-[230px] overflow-hidden"
-                    style={{
-                      background: m.bg,
-                    }}
-                  >
-
-                    <img
-                      src={m.img}
-                      alt={m.name}
-                      className="w-full h-full object-cover   hover:-translate-y-2 transition-transform object-top"
-                    />
-
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-      
-        <style>{`
-          .marquee-track {
-            display: flex;
-            gap: 20px;
-            width: max-content;
-            animation: slide 30s linear infinite;
-          }
-
-          .marquee-track:hover {
-            animation-play-state: paused;
-          }
-
-          @keyframes slide {
-            0% {
-              transform: translateX(0);
-            }
-
-            100% {
-              transform: translateX(-50%);
-            }
-          }
-        `}</style>
-
-      </motion.section> */}
-
       <MentorSection/>
 
       {/* ================= 60 DAYS ================= */}
 
+      {/* Tall section = scroll length. The inner "stage" is pinned to the
+          screen the whole time, so the cards stack inside it and the final
+          stack holds still before the section scrolls away. */}
       <section
         ref={containerRef}
-        className="py-5 lg:py-16 mb-20 px-4"
+        className="relative h-[200vh] md:h-[320vh] md:mb-20 px-4"
       >
 
-        <div className="max-w-5xl mx-auto">
+        <div className="sticky top-0 h-screen md:h-[110vh]  overflow-hidden pt-24">
 
-          <div className="relative h-[805px] md:h-[950px]">
-
-            {/* FIRST CARD */}
-            <div className="sticky top-24 z-20 w-full">
+          <div className="max-w-5xl mx-auto">
 
               {/* HEADING */}
               <motion.h2
@@ -483,125 +325,191 @@ export default function CoverflowCarousel() {
 
                 className="text-xl md:text-5xl font-semibold text-center mb-10"
               >
-                60 Day Transformation  roadmap
+                60 - 90 Days Transformation  roadmap
               </motion.h2>
 
-              {/* CARD */}
+            {/* STACK — card 1 sets the position, cards 2 & 3 sit on top of it */}
+            <div className="relative">
+
+              {/* FIRST CARD */}
+              <div className="relative z-20">
+                {/* CARD */}
+                <motion.div
+                  initial={{
+                    opacity: 0,
+                    y: 80,
+                  }}
+
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+
+                  transition={{
+                    duration: 0.8,
+                  }}
+
+                  viewport={{ once: true }}
+
+                  className="bg-[#F3F0EB] rounded-2xl p-6 md:px-8 md:py-14 shadow-sm"
+                >
+
+                  <div className="flex flex-wrap gap-3 items-center mb-6">
+
+                    <span className="bg-black text-white text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2">
+                      📅 Month 1
+                    </span>
+
+                    <span className="bg-white text-gray-700 text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+                      <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
+                      Daily 2 Hours | Live
+                    </span>
+
+                  </div>
+
+                  <div className="border-t border-black/10 mb-6"></div>
+
+                  <h3 className="md:text-4xl font-semibold mb-4 tracking-wide">
+                    FOUNDATION + CONFIDENCE
+                  </h3>
+
+                  <ul className="space-y-2 text-sm md:text-xl text-gray-800">
+                    <li>• HR Fundamentals & IT Recruitment Basics</li>
+                    <li>• Live Sourcing On Naukri & LinkedIn</li>
+                    <li>• Resume Screening & ATS Practice</li>
+                    <li>• Communication Training + Roleplays</li>
+                  </ul>
+
+                  <div className="mt-6 inline-block bg-white text-gray-700 text-sm md:text-xl px-4 py-2 rounded-lg shadow-sm">
+                    Outcome: You Stop Fearing Calls & Interviews
+                  </div>
+
+                </motion.div>
+              </div>
+
+              {/* SECOND CARD — rests 25px below card 1's top */}
               <motion.div
                 initial={{
                   opacity: 0,
-                  y: 80,
+                  filter: "blur(14px)",
                 }}
 
                 whileInView={{
                   opacity: 1,
-                  y: 0,
+                  filter: "blur(0px)",
                 }}
 
                 transition={{
-                  duration: 0.8,
+                  duration: 1,
                 }}
 
                 viewport={{ once: true }}
 
-                className="bg-[#F3F0EB] rounded-2xl p-6 md:px-8 md:py-14 shadow-sm"
+                style={{
+                  y: secondCardY,
+                  scale: secondCardScale,
+                }}
+
+                className="absolute inset-x-0 top-[25px] z-30"
               >
 
-                <div className="flex flex-wrap gap-3 items-center mb-6">
+                <div className="bg-[#B1E635] rounded-2xl p-6 md:px-8 md:py-14 shadow-xl">
 
-                  <span className="bg-black text-white text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2">
-                    📅 Month 1
-                  </span>
+                  <div className="flex flex-wrap gap-3 items-center mb-6">
 
-                  <span className="bg-white text-gray-700 text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
-                    <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
-                    Daily 2 Hours | Live
-                  </span>
+                    <span className="bg-black text-white text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2">
+                      📅 Month 2
+                    </span>
+
+                    <span className="bg-[#d8ff75] text-gray-800 text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+                      <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
+                      Daily 2 Hours | Live
+                    </span>
+
+                  </div>
+
+                  <div className="border-t border-black/10 mb-6"></div>
+
+                  <h3 className="md:text-4xl font-semibold mb-4 tracking-wide">
+                    ADVANCED HR + PLACEMENT
+                  </h3>
+
+                  <ul className="space-y-2 text-sm md:text-xl text-gray-900">
+                    <li>• Salary Negotiation & Offer Handling</li>
+                    <li>• Interview Coordination & HR Operations</li>
+                    <li>• Payroll & HR Generalist Exposure</li>
+                    <li>• Mock Interviews + Job Search Strategy</li>
+                  </ul>
+
+                  <div className="mt-6 inline-block bg-white text-gray-800 text-sm md:text-xl px-4 py-2 rounded-lg shadow-sm">
+                    Outcome: You Start Attending Interviews With Confidence
+                  </div>
 
                 </div>
-
-                <div className="border-t border-black/10 mb-6"></div>
-
-                <h3 className="md:text-4xl font-semibold mb-4 tracking-wide">
-                  FOUNDATION + CONFIDENCE
-                </h3>
-
-                <ul className="space-y-2 text-sm md:text-xl text-gray-800">
-                  <li>• HR Fundamentals & IT Recruitment Basics</li>
-                  <li>• Live Sourcing On Naukri & LinkedIn</li>
-                  <li>• Resume Screening & ATS Practice</li>
-                  <li>• Communication Training + Roleplays</li>
-                </ul>
-
-                <div className="mt-6 inline-block bg-white text-gray-700 text-sm md:text-xl px-4 py-2 rounded-lg shadow-sm">
-                  Outcome: You Stop Fearing Calls & Interviews
-                </div>
-
               </motion.div>
+
+              {/* THIRD CARD — rests 60px below card 1's top */}
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  filter: "blur(14px)",
+                }}
+
+                whileInView={{
+                  opacity: 1,
+                  filter: "blur(0px)",
+                }}
+
+                transition={{
+                  duration: 1,
+                }}
+
+                viewport={{ once: true }}
+
+                style={{
+                  y: thirdCardY,
+                  scale: thirdCardScale,
+                }}
+
+                className="absolute inset-x-0 top-[60px] z-40"
+              >
+
+                <div className="bg-[#4043FE] rounded-2xl p-6 md:px-8 md:py-14 shadow-xl">
+
+                  <div className="flex flex-wrap gap-3 items-center mb-6">
+
+                    <span className="bg-black text-white text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2">
+                      📅 Month 3
+                    </span>
+
+                    <span className="bg-[#e4dbff] text-gray-800 text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
+                      <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
+                      Daily 1 Hour | Live
+                    </span>
+
+                  </div>
+
+                  <div className="border-t border-black/10 mb-6"></div>
+
+                  <h3 className="md:text-4xl font-semibold mb-4 tracking-wide">
+                    STRATEGIC HR ANALYTICS PROGRAM
+                  </h3>
+
+                  <ul className="space-y-2 text-sm md:text-xl text-gray-900">
+                    <li>• HR Data Analysis</li>
+                    <li>• Employee Performance Tracking</li>
+                    <li>• Attrition & Retention Analysis</li>
+                    <li>• HR Dashboards & Reporting</li>
+                  </ul>
+
+                  <div className="mt-6 inline-block bg-white text-gray-800 text-sm md:text-xl px-4 py-2 rounded-lg shadow-sm">
+                  Outcome: Become A Data-Driven HR Professional With Strong Analytical & Decision-Making Skills
+                  </div>
+
+                </div>
+              </motion.div>
+
             </div>
-
-            {/* SECOND CARD */}
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 120,
-                filter: "blur(14px)",
-              }}
-
-              whileInView={{
-                opacity: 1,
-                y: 0,
-                filter: "blur(0px)",
-              }}
-
-              transition={{
-                duration: 1,
-              }}
-
-              viewport={{ once: true }}
-
-              style={{
-                y: secondCardY,
-                scale: secondCardScale,
-              }}
-
-              className="relative z-30 w-full mt-20 md:mt-12"
-            >
-
-              <div className="bg-[#B1E635] rounded-2xl p-6 md:px-8 md:py-14 shadow-xl">
-
-                <div className="flex flex-wrap gap-3 items-center mb-6">
-
-                  <span className="bg-black text-white text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2">
-                    📅 Month 2
-                  </span>
-
-                  <span className="bg-[#d8ff75] text-gray-800 text-sm md:text-lg px-3 py-1 rounded-full flex items-center gap-2 shadow-sm">
-                    <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
-                    Daily 2 Hours | Live
-                  </span>
-
-                </div>
-
-                <div className="border-t border-black/10 mb-6"></div>
-
-                <h3 className="md:text-4xl font-semibold mb-4 tracking-wide">
-                  ADVANCED HR + PLACEMENT
-                </h3>
-
-                <ul className="space-y-2 text-sm md:text-xl text-gray-900">
-                  <li>• Salary Negotiation & Offer Handling</li>
-                  <li>• Interview Coordination & HR Operations</li>
-                  <li>• Payroll & HR Generalist Exposure</li>
-                  <li>• Mock Interviews + Job Search Strategy</li>
-                </ul>
-
-                <div className="mt-6 inline-block bg-white text-gray-800 text-sm md:text-xl px-4 py-2 rounded-lg shadow-sm">
-                  Outcome: You Start Attending Interviews With Confidence
-                </div>
-
-              </div>
-            </motion.div>
           </div>
         </div>
       </section>

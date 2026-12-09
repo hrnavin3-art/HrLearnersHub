@@ -85,7 +85,7 @@ const Pricing = () => {
             variants={blurReveal}
             className="text-center text-gray-500 max-w-3xl mx-auto mb-12 text-base md:text-lg"
           >
-            Total Program Value: ₹20,000 — designed to be risk-free
+            Total Program Value: ₹25,000 — designed to be risk-free
             with our Pay-After-Placement model.
           </motion.p>
 
@@ -172,7 +172,7 @@ const Pricing = () => {
                   </p>
 
                   <p className="md:text-5xl text-lg font-bold">
-                    ₹10,000
+                    ₹15,000
                   </p>
 
                 </motion.div>
@@ -329,9 +329,9 @@ const Pricing = () => {
               {
                 title: "Recruitment Only",
                 desc: "Core hiring & placement-focused training.",
-                during: "₹10,000",
+                during: "₹15,000",
                 after: "₹10,000",
-                total: "₹20,000",
+                total: "₹25,000",
                 color: "bg-[#CCDCFF] border border-[#7EA7FF]",
                 icon: "https://ik.imagekit.io/psltlu4ds/HR%20navin/profile-2user.png?updatedAt=1778004321209",
 
@@ -346,9 +346,9 @@ const Pricing = () => {
               {
                 title: "Recruitment + Generalist",
                 desc: "Expand into complete HR operations.",
-                during: "₹15,000",
+                during: "₹20,000",
                 after: "₹5,000",
-                total: "₹20,000",
+                total: "₹25,000",
                 color: "bg-[#9BE8D2] border border-[#1BE0A8]",
                 icon: "https://ik.imagekit.io/psltlu4ds/HR%20navin/briefcase.png?updatedAt=1778004321314",
 
@@ -363,9 +363,9 @@ const Pricing = () => {
               {
                 title: "Recruitment + Internship",
                 desc: "Gain practical real-world HR experience.",
-                during: "₹15,000",
+                during: "₹20,000",
                 after: "₹5,000",
-                total: "₹20,000",
+                total: "₹25,000",
                 color: "bg-[#E8C79A] border border-[#E59421]",
                 icon: "https://ik.imagekit.io/psltlu4ds/HR%20navin/teacher.png?updatedAt=1778004321092",
 
@@ -380,9 +380,9 @@ const Pricing = () => {
               {
                 title: "Full Program -[Recruitment + Generalist +Internship] ",
                 desc: "Complete career-ready HR transformation.",
-                during: "₹20,000",
+                during: "₹25,000",
                 after: "₹0",
-                total: "₹20,000",
+                total: "₹25,000",
                 color: "bg-[#D7C8FF] border border-[#9C74FF]",
                 icon: "https://ik.imagekit.io/psltlu4ds/HR%20navin/Frame%202147224409.png",
 
@@ -545,7 +545,7 @@ const Pricing = () => {
                 </h3>
 
                 <p className="text-white/70 mt-3 leading-relaxed text-sm mb-4 md:text-lg">
-                  Weekly EMI: ₹1,500 – ₹2,500
+                  Weekly EMI: ₹2,500 – ₹3,500
                   <br />
                   One-time / Two-split / EMI available.
                 </p>
