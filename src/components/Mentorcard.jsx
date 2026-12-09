@@ -48,7 +48,7 @@ const mentors = [
   },
    {
     name: "Sriram",
-    role: "Sourcing Scientist (TA Intelligence | Analytics & Automation Expert) ",
+    role: "AI Strategy | Digital Intelligence | Automation & Innovation Expert ",
     years: "10+ Years",
      bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
     image:
