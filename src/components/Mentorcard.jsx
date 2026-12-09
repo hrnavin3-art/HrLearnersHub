@@ -32,8 +32,8 @@ const mentors = [
   },
   {
     name: "Shanthi",
-    role: "HR Generalist, Payroll & Compliance",
-    years: "7+ Years",
+    role: "HR Recruitment Specialist & Internship Mentor",
+    years: "5+ Years",
      bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
     image:
       "https://ik.imagekit.io/psltlu4ds/HR%20navin/crop3.png",
@@ -85,6 +85,14 @@ const mentors = [
      bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
     image:
       "https://ik.imagekit.io/j6jj6qqht/Hrnavin/Jennifer%20(1).png",
+  },
+   {
+    name: "Nisha",
+    role: "HR Recruitment Specialist & Internship Mentor",
+    years: "5+ years",
+     bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
+    image:
+      "https://ik.imagekit.io/j6jj6qqht/Hrnavin/Nisha%20(1).png",
   },
 ];
 
@@ -139,7 +147,7 @@ export default function MentorSection() {
           viewport={{ once: true }}
           className="text-gray-700 mt-4 md:mt-8 max-w-3xl mx-auto text-sm md:text-xl leading-relaxed"
         >
-          Across 60 days, 7–8 working HR professionals guide you.
+          Across 60 - 90 days, 11 working HR professionals guide you.
         </motion.p>
 
       </div>

@@ -86,6 +86,14 @@ const mentors = [
     company: "Google",
     bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
   },
+  {
+    name: "Nisha ",
+    role: "HR Recruitment Specialist & Internship Mentor",
+    exp: "5+ years",
+    img: "https://ik.imagekit.io/j6jj6qqht/Hrnavin/Nisha%20(1).png",
+    company: "Google",
+    bg: "radial-gradient(circle at center, #282FE0 0%, #0B1445 60%, #020C32 70%)",
+  },
 ];
 
 
